@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOX-NETWORK | OSINT v6.6.6</title>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --blood-red: #ff0000;
+            --dark-bg: #030303;
+            --border-color: rgba(0, 255, 65, 0.2);
+        }
+
+        * { box-sizing: border-box; outline: none; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--neon-green);
+            font-family: 'Courier New', monospace;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+            display: flex; flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Scanline & Noise Effect */
+        body::before {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            z-index: 100; background-size: 100% 2px, 3px 100%; pointer-events: none;
+        }
+
+        /* Header Section */
+        header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .sys-info { font-size: 10px; color: #444; }
+
+        /* THE MAIN BOX - Minimal & Darkweb Style */
+        .central-hub {
+            margin: 30px auto;
+            width: 92%;
+            max-width: 500px;
+            background: rgba(0, 20, 0, 0.1);
+            border: 1px solid var(--border-color);
+            position: relative;
+            padding: 2px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 1);
+        }
+
+        .inner-frame {
+            border: 1px solid var(--border-color);
+            padding: 30px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(5,0,0,1) 100%);
+        }
+
+        .eye-header {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--blood-red);
+            margin-bottom: 5px;
+            text-shadow: 0 0 5px var(--blood-red);
+        }
+
+        .target-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .wox-tag {
+            font-size: 9px;
+            background: var(--blood-red);
+            color: #fff;
+            padding: 2px 8px;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .access-btn {
+            display: block;
+            width: 100%;
+            background: transparent;
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            padding: 15px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .access-btn:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* Terminal & Status */
+        .log-container {
+            flex-grow: 1;
+            padding: 0 15px;
+            font-size: 11px;
+            color: #555;
+        }
+
+        .terminal-box {
+            height: 120px;
+            overflow: hidden;
+            border-top: 1px solid #111;
+            padding-top: 10px;
+        }
+
+        .wox-status {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .status-cell {
+            border: 1px solid #111;
+            padding: 8px;
+            font-size: 10px;
+            background: #050505;
+        }
+
+        .warning-footer {
+            background: var(--blood-red);
+            color: #fff;
+            font-size: 10px;
+            text-align: center;
+            padding: 5px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes pulse-red {
+            0% { border-color: var(--border-color); }
+            50% { border-color: var(--blood-red); }
+            100% { border-color: var(--border-color); }
+        }
+        .central-hub { animation: pulse-red 2s infinite; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div style="font-weight:bold; color:var(--blood-red);">WoX-NET v6.6</div>
+    <div class="sys-info">SVR: [OFFSHORE] // LVL: [DEEP]</div>
+</header>
+
+<div class="central-hub">
+    <div class="inner-frame">
+        <div class="eye-header">/// EyE-OF-WoX ///</div>
+        <div class="target-title">DETECTED TARGET</div>
+        <div class="wox-tag">WoX SECURITY CLEARANCE REQUIRED</div>
+        
+        <div class="wox-status">
+            <div class="status-cell">IP: <span id="m-ip" style="color:#fff">...</span></div>
+            <div class="status-cell">AGENT: <span style="color:#fff">WoX-666</span></div>
+            <div class="status-cell">TRACE: <span style="color:var(--blood-red)">ACTIVE</span></div>
+            <div class="status-cell">DATA: <span style="color:var(--neon-green)">READY</span></div>
+        </div>
+
+        <a href="https://t.me/+jqfvM4ZvqsxlYzNi" class="access-btn" onclick="vibe()">
+            [ INITIALIZE DATA LEAK ]
+        </a>
+    </div>
+</div>
+
+<div class="log-container">
+    <div class="terminal-box" id="term-body">
+        <div>[WoX-SYS]: CONNECTION ESTABLISHED...</div>
+        <div>[WoX-SYS]: ANALYZING PACKETS...</div>
+    </div>
+</div>
+
+<div class="warning-footer">
+    WARNING: WoX PROTOCOL 0-666 ACTIVE. DO NOT DISCONNECT.
+</div>
+
+<script>
+    function vibe() {
+        if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+    }
+
+    const term = document.getElementById('term-body');
+    const wox_logs = [
+        "[WoX]: BYPASSING SSL...",
+        "[WoX]: TARGET FINGERPRINT ACQUIRED",
+        "[WoX]: INJECTING DATABASE...",
+        "[WoX]: HARVESTING GMAIL SESSIONS",
+        "[WoX]: DARK-NET TUNNEL SECURED"
+    ];
+
+    setInterval(() => {
+        const div = document.createElement('div');
+        div.innerHTML = `<span style="color:var(--blood-red)">[!]</span> ` + wox_logs[Math.floor(Math.random()*wox_logs.length)];
+        term.appendChild(div);
+        if(term.childNodes.length > 7) term.removeChild(term.childNodes[0]);
+    }, 2500);
+
+    setTimeout(() => {
+        document.getElementById('m-ip').innerText = "185.178." + Math.floor(Math.random()*255) + ".42";
+    }, 1000);
+</script>
+
+</body>
+</html>
